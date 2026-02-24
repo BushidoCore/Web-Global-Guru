@@ -741,8 +741,8 @@ const styles = {
   },
   navScrollContainer: { 
     display: 'flex', 
-    flexWrap: 'nowrap',
-    gap: '10px', 
+    flexWrap: 'wrap',
+    gap: '8px', 
     overflowX: 'auto', 
     overflowY: 'hidden',
     padding: '0 5px 15px 5px', 
