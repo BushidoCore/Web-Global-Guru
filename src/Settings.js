@@ -43,6 +43,7 @@ const PublishWebsiteForm = ({ themeColor, isMobile }) => {
     developerId: '',
     ownerName: '',
     adharNumber: '',
+    ownerPhoto: null,
     mobileNumber: '',
     gmailId: '',
     description: '',
@@ -62,6 +63,13 @@ const PublishWebsiteForm = ({ themeColor, isMobile }) => {
     const file = e.target.files[0];
     if (file) {
       setFormData(prev => ({ ...prev, logo: URL.createObjectURL(file) }));
+    }
+  };
+
+  const handleOwnerPhotoUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setFormData(prev => ({ ...prev, ownerPhoto: URL.createObjectURL(file) }));
     }
   };
 
@@ -193,6 +201,36 @@ const PublishWebsiteForm = ({ themeColor, isMobile }) => {
             <h3 style={publishStyles.formSectionTitle}>Owner Information</h3>
           </div>
 
+          {/* Profile Photo Upload */}
+          <div style={publishStyles.profilePhotoSection}>
+            <label style={publishStyles.inputLabel}>Owner Profile Photo</label>
+            <div style={publishStyles.profilePhotoContainer}>
+              {formData.ownerPhoto ? (
+                <div style={publishStyles.profilePhotoPreview}>
+                  <img src={formData.ownerPhoto} alt="Owner" style={publishStyles.profilePhotoImg} />
+                  <button 
+                    style={publishStyles.removePhotoBtn}
+                    onClick={() => setFormData(prev => ({ ...prev, ownerPhoto: null }))}
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              ) : (
+                <label style={publishStyles.uploadBox}>
+                  <input 
+                    type="file" 
+                    accept="image/*" 
+                    onChange={handleOwnerPhotoUpload} 
+                    style={publishStyles.fileInput}
+                  />
+                  <Camera size={24} color={themeColor} />
+                  <span style={publishStyles.uploadText}>Upload Photo</span>
+                  <span style={publishStyles.uploadHint}>JPG, PNG up to 5MB</span>
+                </label>
+              )}
+            </div>
+          </div>
+
           <div style={publishStyles.twoColumnGrid}>
             <motion.div style={publishStyles.inputGroup} whileFocus={{ scale: 1.01 }}>
               <label style={publishStyles.inputLabel}>Owner Name <span style={{color: colors.danger}}>*</span></label>
@@ -209,6 +247,22 @@ const PublishWebsiteForm = ({ themeColor, isMobile }) => {
               </div>
             </motion.div>
           </div>
+
+          {/* Aadhar Number Field */}
+          <motion.div style={publishStyles.inputGroup} whileFocus={{ scale: 1.01 }}>
+            <label style={publishStyles.inputLabel}>Aadhar Number</label>
+            <div style={publishStyles.inputWrapper}>
+              <Fingerprint size={16} color={themeColor} />
+              <input 
+                style={publishStyles.formInput} 
+                name="adharNumber" 
+                value={formData.adharNumber} 
+                onChange={handleInputChange} 
+                placeholder="XXXX XXXX XXXX" 
+                maxLength={12}
+              />
+            </div>
+          </motion.div>
 
           <div style={publishStyles.ownerInfoNote}>
             <ShieldCheck size={16} color={themeColor} />
@@ -271,6 +325,16 @@ const publishStyles = {
   nextBtn: { flex: 1, padding: '14px', borderRadius: '12px', border: 'none', color: colors.white, fontWeight: '700', fontSize: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: '0.3s', boxShadow: `0 4px 15px ${colors.primary}40` },
   payBtn: { width: '100%', padding: '16px', borderRadius: '12px', border: 'none', color: colors.white, fontWeight: '700', fontSize: '16px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', transition: '0.3s', boxShadow: `0 4px 20px ${colors.primary}50` },
   spinner: { width: '20px', height: '20px', border: '2px solid #fff', borderTopColor: 'transparent', borderRadius: '50%' },
+  // Profile photo upload styles
+  profilePhotoSection: { marginBottom: '20px' },
+  profilePhotoContainer: { display: 'flex', justifyContent: 'center' },
+  profilePhotoPreview: { position: 'relative', width: '100px', height: '100px' },
+  profilePhotoImg: { width: '100px', height: '100px', borderRadius: '50%', objectFit: 'cover', border: `3px solid ${colors.primary}` },
+  removePhotoBtn: { position: 'absolute', top: '-5px', right: '-5px', width: '24px', height: '24px', borderRadius: '50%', background: colors.danger, color: '#fff', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  uploadBox: { width: '100%', padding: '25px', border: '2px dashed', borderColor: colors.lightGray, borderRadius: '15px', textAlign: 'center', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: '0.3s' },
+  fileInput: { display: 'none' },
+  uploadText: { fontSize: '14px', fontWeight: '600', color: colors.dark },
+  uploadHint: { fontSize: '11px', color: colors.gray },
 };
 
 // --- MEGA RENDERER ENGINE ---

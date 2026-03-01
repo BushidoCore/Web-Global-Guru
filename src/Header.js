@@ -38,6 +38,10 @@ const Header = ({ onProfileClick, t, currentView, isMobile, isTablet, isDesktop 
       ...styles.header,
       padding: getHeaderPadding(),
       position: isDesktop ? 'sticky' : 'relative',
+      maxWidth: '1280px',
+      margin: '0 auto',
+      left: 0,
+      right: 0,
     }}>
       {/* Logo Area */}
       <div style={styles.logoArea}>
@@ -194,7 +198,8 @@ const styles = {
     borderBottom: '1px solid rgba(99, 102, 241, 0.1)',
     width: '100%',
     boxSizing: 'border-box',
-    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.04)'
+    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.04)',
+    overflow: 'visible',
   },
   logoArea: { 
     display: 'flex', 
